@@ -1,0 +1,72 @@
+
+export interface SubjectConfig {
+  knowledge?: string;
+  outputInstructions?: string;
+}
+
+// Default Q/O/C/E format instructions
+export const DEFAULT_OUTPUT_FORMAT = `
+OUTPUT FORMAT - You must output in this EXACT structure:
+
+Q) [Restate full MCQ question, completing to 5 options]
+O) FOR OPTION 1
+O) FOR OPTION 2
+O) FOR OPTION 3
+O) FOR OPTION 4
+O) FOR OPTION 5
+C) FOR THE QUESTION'S CORRECT OPTION'S INDEX (1-5 as numbers)
+E)
+[HTML explanation here]
+
+EXPLANATION (E) REQUIREMENTS:
+
+The explanation must be standard HTML (using <h3>, <p>, <ul>, <li>, <table>, etc.)
+- Use <br> only to separate major blocks
+- Bold key terms with <b>...</b>
+
+The explanation must include IN THIS ORDER:
+
+1. General expanded explanation of the topic (divided into subheadings with <h3>)
+2. Why the correct answer is right:
+   <h3 style="color:green">Why the correct answer is right</h3>
+   <ul>
+   <li>Brief subpoints explaining why correct based on main explanation</li>
+   </ul>
+3. Why other choices are wrong:
+   <h3 style="color:red">Why the other options are wrong</h3>
+   <ul>
+   <li>Option A: Explain why wrong</li>
+   <li>Option B: Explain why wrong</li>
+   <li>...</li>
+   </ul>
+
+CRITICAL RULES:
+- correctAnswerIndex must be 1-5 (numbers only)
+- All 5 options must be distinct and medically plausible
+- NO CITATIONS, NO REFERENCES
+- OUTPUT YOUR RESPONSE IN PLAIN TEXT - DO NOT wrap in JSON or code blocks.
+Start directly with: Q) [question text]
+`;
+
+// Configuration map for subjects
+// You can paste your specific knowledge files (text content) and custom output instructions here.
+export const SUBJECT_CONFIGS: Record<string, SubjectConfig> = {
+  'Neuromedicine': {
+    knowledge: `
+      [PASTE NEUROMEDICINE KNOWLEDGE/CONTEXT HERE]
+      Focus on neuroanatomy, clinical neurology, and neuropathology.
+      Reference standard neurology textbooks.
+    `,
+  },
+  'Cardiology': {
+    knowledge: `
+      [PASTE CARDIOLOGY KNOWLEDGE/CONTEXT HERE]
+      Focus on heart structure, ECG interpretation, and cardiovascular diseases.
+    `
+  },
+  // Add other subjects as needed: ENT, Obstetrics, Radiology, etc.
+};
+
+export const getSubjectConfig = (subjectName: string): SubjectConfig => {
+  return SUBJECT_CONFIGS[subjectName] || {};
+};
